@@ -1,0 +1,29 @@
+---
+- name: Upgrade de todos os pacotes do sistema operacional
+  dnf:
+    name: "*"
+    state: latest
+
+- name: Instalar Git
+  dnf:
+    name: git
+    state: present
+
+- name: Instalar dependências do PyMySQL e Python 3
+  dnf:
+    name:
+      - python3
+      - python3-pip
+      - python3-PyMySQL
+    state: present
+
+- name: Instalar cliente MariaDB
+  dnf:
+    name: mariadb
+    state: present
+
+- name: Garantir que o firewalld esteja instalado e rodando
+  systemd:
+    name: firewalld
+    state: started
+    enabled: true
